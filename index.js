@@ -322,8 +322,8 @@ app.post("/detectar", upload.single("image"), async (req, res) => {
 
     console.log("TEXTO FLASK:", textoCompleto);
 
-    // 🔥 BUSCAR PLACA (FORMATO COLOMBIA: AAA-123)
-    const match = textoCompleto.match(/[A-Z]{3}-?\d{3}/);
+    // 🔥 BUSCAR PLACA (FORMATO COLOMBIA: AAA-123 o AAA-21Q)
+    const match = textoCompleto.match(/[A-Z]{3}-?(?:\d{3}|\d{2}[A-Z])/);
 
     const placa = match ? match[0].replace("-","") : "No detectada";
 
