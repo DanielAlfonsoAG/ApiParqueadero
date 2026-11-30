@@ -34,8 +34,10 @@ pool.connect()
   .catch(err => console.error("Error PostgreSQL:", err));
 
 function validarPlaca(placa) {
-  const regex = /^(?=(?:.*[A-Za-z]){3,})(?=(?:.*\d){3,})[A-Za-z0-9]{6}$/;
-  return regex.test(placa);
+  const regexCarro = /^[A-Z]{3}\d{3}$/;
+  const regexMoto = /^[A-Z]{3}\d{2}[A-Z]$/;
+
+  return regexCarro.test(placa) || regexMoto.test(placa);
 }
 
 
